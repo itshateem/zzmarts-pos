@@ -1,0 +1,138 @@
+/*
+ * ZZ Marts design tokens.
+ *
+ * Derived from the logo. One rule governs the palette:
+ *   YELLOW IS A SURFACE, NOT AN INK.
+ * Yellow on white measures 1.60:1 — a WCAG failure. Black on yellow is
+ * 12.40:1 and white on near-black is 19.80:1. So yellow always carries
+ * black text and is never used as text on a light surface.
+ *
+ * Spacing is an 8pt grid. Money uses tabular figures everywhere so digits
+ * align in columns and a cashier can read a total at a glance.
+ */
+
+:root {
+  /* Brand. --zz-yellow is the value stated in the brief; the logo JPEG
+     samples at #FBC316. Confirm against the original vector before print. */
+  --zz-yellow: #ffc400;
+  --zz-yellow-press: #e0ac00;
+  --zz-black: #0a0a0a;
+  --zz-white: #ffffff;
+
+  /* Dark theme — the default, matching the logo's dark variant. */
+  --surface-base: #0a0a0a;
+  --surface-raised: #151515;
+  --surface-overlay: #1e1e1e;
+  --line: #2b2b2b;
+  --line-strong: #3d3d3d;
+
+  --text-primary: #ffffff;
+  --text-secondary: #a8a8a8;
+  --text-muted: #6f6f6f;
+  --text-on-accent: #0a0a0a;
+
+  --accent: var(--zz-yellow);
+  --accent-press: var(--zz-yellow-press);
+  --accent-quiet: rgba(255, 196, 0, 0.14);
+
+  --danger: #ff5247;
+  --danger-quiet: rgba(255, 82, 71, 0.14);
+  --success: #3ecf7d;
+
+  /* 8pt grid */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 32px;
+  --s-6: 48px;
+  --s-7: 64px;
+
+  /* Type. System stack: the app is offline, so no webfont can be fetched
+     and bundling one is deferred until it earns its place. */
+  --font-ui: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, "SF Mono", ui-monospace, monospace;
+
+  --t-caption: 12px;
+  --t-body: 15px;
+  --t-lead: 18px;
+  --t-title: 24px;
+  --t-display: 40px;
+  --t-total: 64px;
+
+  --radius: 6px;
+  --radius-lg: 10px;
+
+  /* The signature: a 12° shear echoing the italic ZZ mark. Used on the
+     active-row marker and nowhere else. One accessory, per Chanel. */
+  --shear: skewX(-12deg);
+
+  --focus-ring: 0 0 0 2px var(--surface-base), 0 0 0 4px var(--accent);
+  --touch: 44px;
+}
+
+[data-theme="light"] {
+  --surface-base: #ffffff;
+  --surface-raised: #f5f5f4;
+  --surface-overlay: #ebebe9;
+  --line: #dcdcda;
+  --line-strong: #c2c2bf;
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #4d4d4d;
+  --text-muted: #777775;
+  --text-on-accent: #0a0a0a;
+
+  /* Yellow stays a fill here too. It is never used as text on white. */
+  --accent-quiet: rgba(255, 196, 0, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--surface-base);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Every figure that represents money. Tabular so columns line up. */
+.zz-num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.zz-total {
+  font-size: var(--t-total);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

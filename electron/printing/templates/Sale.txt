@@ -1,0 +1,40 @@
+> ZZ Marts sale receipt. 80mm thermal, 48 columns.
+>
+> Lines starting with ">" are ignored, so a field can be switched off by
+> adding one ">" and switched back on by deleting it.
+> <TOKEN> is replaced. <TOKEN:12> pads to 12 columns, right-aligned.
+> <TOKEN:-20> pads to 20 columns, left-aligned.
+>
+> Edit this file and save. No rebuild, no reinstall.
+================================================
+<LOGO>
+<COMPANY>
+<ADDRESS1>
+<ADDRESS2>
+<PHONE>
+================================================
+Bill No      : <BILL_NO>
+Date         : <DATE>  <TIME>
+Branch       : <BRANCH>
+Served by    : <CASHIER>
+>Customer     : <CUSTOMER>
+------------------------------------------------
+<ITEMS>
+<NAME>
+<QTY:-10><PRICE:14><LINE_DISCOUNT:10><LINE_TOTAL:14>
+</ITEMS>
+------------------------------------------------
+Items        : <ITEM_COUNT>
+Subtotal     : <SUBTOTAL:33>
+Discount     : <DISCOUNT:33>
+================================================
+TOTAL        : <TOTAL:33>
+================================================
+Paid by      : <PAYMENT_METHOD>
+>Tendered     : <TENDERED:33>
+>Change       : <CHANGE:33>
+
+          Thank you for shopping with us
+                 Goods once sold are
+              exchangeable within 7 days
+                with this receipt

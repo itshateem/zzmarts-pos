@@ -1,0 +1,24 @@
+> ZZ Marts return receipt. 80mm thermal, 48 columns.
+================================================
+<LOGO>
+<COMPANY>
+<ADDRESS1>
+================================================
+              *** RETURN ***
+Return No    : <BILL_NO>
+Against Bill : <ORIGINAL_BILL>
+Date         : <DATE>  <TIME>
+Branch       : <BRANCH>
+Served by    : <CASHIER>
+Reason       : <REASON>
+------------------------------------------------
+<ITEMS>
+<NAME>
+<QTY:-10><PRICE:14><LINE_TOTAL:24>
+</ITEMS>
+================================================
+REFUNDED     : <TOTAL:33>
+================================================
+Refunded by  : <PAYMENT_METHOD>
+
+        Customer signature: ______________

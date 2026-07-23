@@ -1,0 +1,27 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+
+# Secrets and environment
+.env
+.env.local
+
+# Retalix licence key — NEVER commit. See vault: Retalix Legacy Stack
+ZAM*ZAM*TRADERS.txt
+*.lic
+
+# Local database and backups — never in git, never in Google Drive
+*.db
+*.db-wal
+*.db-shm
+backups/
+
+# Legacy reference data copied out of C:\retalix — read-only, large, not ours
+legacy/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

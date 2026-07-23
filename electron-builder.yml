@@ -1,0 +1,47 @@
+appId: pk.zzmarts.pos
+productName: ZZ Marts POS
+copyright: ZZ Marts
+
+directories:
+  output: release
+  buildResources: assets
+
+# Data files the app reads at runtime. Without these the packaged app starts
+# and immediately fails to find its migrations.
+#
+# node_modules is NOT listed: electron-builder works out the production
+# dependency tree itself and packs it, skipping devDependencies. The main
+# bundle keeps those packages external (see vite.config.ts), so they are
+# required from here at runtime.
+files:
+  - dist/**
+  - dist-electron/**
+  - electron/migrations/**
+  - electron/printing/templates/**
+  - package.json
+
+# Native modules are rebuilt for the Electron ABI at install time.
+npmRebuild: true
+
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: assets/logo/mark.ico
+
+# .env.example is installed beside the app so a laptop can be configured
+# without the source tree. Copy it to .env and set ZZ_BRANCH_ID.
+extraResources:
+  - from: .env.example
+    to: ../.env.example
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: ZZ Marts POS
+
+# No auto-update: the branch laptops are offline by design and updates
+# are installed by hand, one laptop at a time.
+publish: null

@@ -1,0 +1,57 @@
+{
+  "name": "zzmarts-pos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline-first multi-branch Point of Sale for ZZ Marts",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "audit": "node scripts/audit.cjs",
+    "build": "tsc --noEmit && vite build && electron-builder",
+    "build:noicon": "tsc --noEmit && vite build && electron-builder -c.win.signAndEditExecutable=false",
+    "dev": "vite",
+    "ensure:electron": "node scripts/ensure-native.cjs electron",
+    "ensure:node": "node scripts/ensure-native.cjs node",
+    "lint": "eslint . --ext .ts,.tsx",
+    "postinstall": "electron-builder install-app-deps",
+    "prebuild": "node scripts/ensure-native.cjs electron",
+    "pretest": "node scripts/ensure-native.cjs node",
+    "rebuild": "electron-rebuild -f -w better-sqlite3",
+    "refcheck": "node scripts/refcheck.cjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@node-rs/argon2": "^2.0.2",
+    "archiver": "^7.0.1",
+    "better-sqlite3": "^11.7.0",
+    "exceljs": "^4.4.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.13.3",
+    "unzipper": "^0.12.3",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.1",
+    "@types/archiver": "^6.0.3",
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.18.0",
+    "@typescript-eslint/parser": "^8.18.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "eslint": "^8.57.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vite-plugin-electron": "^0.29.0",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20 <23"
+  },
+  "author": "ZZ Marts"
+}
